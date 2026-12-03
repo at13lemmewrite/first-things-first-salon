@@ -102,6 +102,27 @@ const server = http.createServer(async (req, res) => {
     return res.end(page);
   }
 
+  // TEMPORARY: Check Render's outgoing IP location
+  if (req.method === "GET" && url.pathname === "/debug-ip") {
+    try {
+      const response = await fetch("https://ipinfo.io/json");
+      const data = await response.json();
+
+      return send(res, 200, {
+        ip: data.ip,
+        city: data.city,
+        region: data.region,
+        country: data.country,
+        organization: data.org
+      });
+    } catch (error) {
+      return send(res, 500, {
+        error: "Could not check outgoing IP",
+        details: error.message
+      });
+    }
+  }
+
   if (req.method === "GET" && url.pathname === "/health") {
     return send(res, 200, {
       ok: true,
