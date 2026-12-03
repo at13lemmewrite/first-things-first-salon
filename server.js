@@ -82,7 +82,7 @@ function send(res, status, body) {
   });
   res.end(JSON.stringify(body));
 }
-
+// Temporary diagnostic endpoint to identify Render's public IP
 const server = http.createServer(async (req, res) => {
   const url = new URL(
     req.url,
